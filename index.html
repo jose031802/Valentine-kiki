@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Kiki 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 15px;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 105, 180, 0.6);
+            transform: rotate(-45deg);
+            animation: float 15s infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 105, 180, 0.6);
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -12.5px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 12.5px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(-45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: aparecer 0.8s ease-out;
+        }
+
+        @media (max-width: 375px) {
+            .container {
+                padding: 35px 20px;
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .emoji-grande {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: latir 1.5s ease-in-out infinite;
+        }
+
+        @keyframes latir {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Pantalla de mensaje inicial */
+        .mensaje-inicial {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carta-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .texto-carta {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .texto-carta .destacado {
+            color: #ff1493;
+            font-weight: 700;
+        }
+
+        .texto-carta p {
+            margin-bottom: 15px;
+        }
+
+        .btn-continuar {
+            padding: 15px 40px;
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-continuar:active {
+            transform: scale(0.95);
+        }
+
+        /* Pantalla de pregunta */
+        .pregunta-contenedor {
+            display: none;
+        }
+
+        .mensaje {
+            color: #666;
+            font-size: 17px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .nombre-especial {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        /* Botones */
+        .botones {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+            position: relative;
+            min-height: 55px;
+        }
+
+        button {
+            padding: 14px 35px;
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        #btnSi {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+        }
+
+        #btnSi:active {
+            transform: scale(0.95);
+        }
+
+        #btnNo {
+            background: linear-gradient(135deg, #cccccc 0%, #999999 100%);
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease-out;
+        }
+
+        /* Mensaje gracioso del botón */
+        .mensaje-boton {
+            position: fixed;
+            background: rgba(255, 20, 147, 0.95);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 700;
+            z-index: 1000;
+            animation: aparecer 0.3s ease-out;
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Celebración */
+        .celebracion {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff1493 0%, #ff6b9d 50%, #ffa6c9 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: aparecer 0.5s ease-out;
+            padding: 20px;
+        }
+
+        .celebracion-contenido {
+            text-align: center;
+            color: white;
+        }
+
+        .celebracion-contenido h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 42px;
+            margin-bottom: 20px;
+            animation: latir 1s ease-in-out infinite;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            line-height: 1.3;
+        }
+
+        .celebracion-contenido .emojis-grandes {
+            font-size: 80px;
+            margin: 25px 0;
+            animation: rotar 2s ease-in-out infinite;
+        }
+
+        @keyframes rotar {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                transform: rotate(-10deg) scale(1.1);
+            }
+            75% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        .celebracion-contenido p {
+            font-size: 20px;
+            margin-top: 15px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .celebracion-contenido .mensaje-final {
+            font-size: 24px;
+            margin-top: 25px;
+            font-weight: 700;
+            animation: aparecer 1s ease-out 0.5s both;
+        }
+
+        .celebracion-contenido .parte-dos {
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: 600;
+            animation: aparecer 1.2s ease-out 0.8s both;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 375px) {
+            .celebracion-contenido h2 {
+                font-size: 36px;
+            }
+            .celebracion-contenido .emojis-grandes {
+                font-size: 70px;
+            }
+            .celebracion-contenido p {
+                font-size: 18px;
+            }
+            .celebracion-contenido .mensaje-final {
+                font-size: 22px;
+            }
+        }
+
+        /* Confeti */
+        .confeti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            animation: caerConfeti 3s linear infinite;
+        }
+
+        @keyframes caerConfeti {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div id="corazones"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Pantalla de mensaje inicial -->
+        <div class="mensaje-inicial" id="mensajeInicial">
+            <div class="carta-emoji">💌</div>
+            <div class="texto-carta">
+                <p><strong>Buenos días, tardes o noches…</strong> La verdad no estoy seguro a qué hora te vaya a mandar esto o a qué hora lo quieras leer, pero en resumen: <span class="destacado">HOLA, KIKI</span> 💕</p>
+                <p>Hay muchas cosas que decir, pero mejor diré <em>bonjour, comment ça va ? Je m'appelle José, et toi ?</em> O mejor <em>olá, como você está? Me chamo José, e você?</em> Es todo lo que sé decir en esos idiomas... espero puedas enseñarme más algún día.</p>
+                <p>Bueno, ya sabes que me gusta prepararte cosas así, y este San Valentín no iba a ser la excepción. Esta vez quise hacer algo especial para hacerte una pregunta.</p>
+                <p><strong>P.S.</strong> Quiero saber si te gustó el detalle, así que si te gustó mándame un corazón al DM de insta 💌</p>
+                <p style="margin-top: 15px;"><strong>Esta es la parte 1, espera la parte 2 próximamente.</strong></p>
+                <p style="margin-top: 20px; text-align: center;"><span class="destacado">¿Lista para verla?</span></p>
+            </div>
+            <button class="btn-continuar" id="btnContinuar">💕 Ver la pregunta</button>
+        </div>
+
+        <!-- Pantalla de pregunta (oculta inicialmente) -->
+        <div class="pregunta-contenedor" id="preguntaContenedor">
+            <div class="emoji-grande">💝</div>
+            <h1><span class="nombre-especial">Kiki</span></h1>
+            <p class="mensaje" id="mensajePregunta">
+                <strong>¿Quieres ser mi San Valentín? 💕</strong>
+            </p>
+            
+            <div class="botones">
+                <button id="btnSi">¡Sí, claro! 😍</button>
+                <button id="btnNo">No 😔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de celebración -->
+    <div class="celebracion" id="celebracion">
+        <div class="celebracion-contenido">
+            <h2>¡Sííí, sabía que dirías que sí!</h2>
+            <div class="emojis-grandes">💕💖💗💓💞</div>
+            <p>¡Lo sabía desde el principio!</p>
+            <p class="mensaje-final">Conmigo jamás serás espectadora 🥰</p>
+            <p class="parte-dos">Esta es la parte 1, espera la parte 2 próximamente.</p>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        const contenedorCorazones = document.getElementById('corazones');
+        for (let i = 0; i < 12; i++) {
+            const corazon = document.createElement('div');
+            corazon.classList.add('heart');
+            corazon.style.left = Math.random() * 100 + '%';
+            corazon.style.animationDelay = Math.random() * 10 + 's';
+            corazon.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            const tamaño = Math.random() * 15 + 20;
+            corazon.style.width = tamaño + 'px';
+            corazon.style.height = tamaño + 'px';
+            contenedorCorazones.appendChild(corazon);
+        }
+
+        // Referencias a elementos
+        const mensajeInicial = document.getElementById('mensajeInicial');
+        const preguntaContenedor = document.getElementById('preguntaContenedor');
+        const btnContinuar = document.getElementById('btnContinuar');
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const celebracion = document.getElementById('celebracion');
+        const mensajePregunta = document.getElementById('mensajePregunta');
+
+        // Transición del mensaje inicial a la pregunta
+        btnContinuar.addEventListener('click', function() {
+            mensajeInicial.style.animation = 'aparecer 0.5s ease-out reverse';
+            setTimeout(() => {
+                mensajeInicial.style.display = 'none';
+                preguntaContenedor.style.display = 'block';
+                preguntaContenedor.style.animation = 'aparecer 0.8s ease-out';
+            }, 500);
+        });
+
+        // Botón de Sí - Celebración
+        btnSi.addEventListener('click', function() {
+            celebracion.style.display = 'flex';
+            
+            // Crear confeti
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confeti = document.createElement('div');
+                    confeti.classList.add('confeti');
+                    confeti.style.left = Math.random() * 100 + '%';
+                    confeti.style.animationDelay = Math.random() * 2 + 's';
+                    confeti.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                    document.body.appendChild(confeti);
+                    
+                    setTimeout(() => confeti.remove(), 3000);
+                }, i * 30);
+            }
+        });
+
+        // Mensajes graciosos para el botón de No
+        const mensajesGraciosos = [
+            '¡Ey ombe! 😅',
+            'Di que sí, pues 🙏',
+            '¡Ah nooo! 😂',
+            'Me voy a seguir moviendo 🏃',
+            '¡Dale, Kiki! 💕',
+            'Nah, mejor di que sí 😊',
+            '¡Ey! Para allá no es 👉',
+            'Ni lo intentes 🤭',
+            '¡Vamos, dale! 💪',
+            'Ya sabes la respuesta 😏',
+            'El botón de Sí te espera 👈',
+            '¡Por favor! 🥺'
+        ];
+
+        let intentos = 0;
+        let ultimoMensaje = null;
+
+        // Función para mostrar mensaje gracioso
+        function mostrarMensajeGracioso(x, y) {
+            // Remover mensaje anterior si existe
+            if (ultimoMensaje) {
+                ultimoMensaje.remove();
+            }
+
+            const mensaje = document.createElement('div');
+            mensaje.classList.add('mensaje-boton');
+            mensaje.textContent = mensajesGraciosos[intentos % mensajesGraciosos.length];
+            mensaje.style.left = x + 'px';
+            mensaje.style.top = (y - 60) + 'px';
+            document.body.appendChild(mensaje);
+            
+            ultimoMensaje = mensaje;
+
+            // Remover después de 1.5 segundos
+            setTimeout(() => {
+                if (mensaje.parentElement) {
+                    mensaje.style.opacity = '0';
+                    setTimeout(() => mensaje.remove(), 300);
+                }
+            }, 1500);
+        }
+
+        // Función para mover el botón de No
+        function moverBotonNo(e) {
+            intentos++;
+            
+            // Obtener dimensiones de la pantalla
+            const maxX = window.innerWidth - 140;
+            const maxY = window.innerHeight - 60;
+            
+            // Generar nueva posición aleatoria
+            let nuevaX = Math.random() * maxX;
+            let nuevaY = Math.random() * maxY;
+            
+            // Asegurarse de que no esté en los bordes
+            nuevaX = Math.max(20, Math.min(nuevaX, maxX - 20));
+            nuevaY = Math.max(100, Math.min(nuevaY, maxY - 20));
+            
+            // Mover el botón
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = nuevaX + 'px';
+            btnNo.style.top = nuevaY + 'px';
+            
+            // Mostrar mensaje gracioso
+            mostrarMensajeGracioso(nuevaX + 70, nuevaY);
+            
+            // Hacer el botón de "Sí" más grande
+            const escala = Math.min(1 + (intentos * 0.08), 1.6);
+            btnSi.style.transform = `scale(${escala})`;
+            
+            // Cambiar mensaje después de varios intentos
+            if (intentos === 3) {
+                mensajePregunta.innerHTML = '¡Vamos, Kiki! Sabes cuál es la respuesta correcta 💕';
+            } else if (intentos === 6) {
+                mensajePregunta.innerHTML = '¡El botón de Sí está ahí esperándote! 😊💖';
+            } else if (intentos === 9) {
+                mensajePregunta.innerHTML = '¡Ya, di que sí! No seas malita 🥺💕';
+            }
+        }
+
+        // Event listeners para el botón de No (optimizado para touch en iPhone)
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moverBotonNo(e);
+        });
+
+        btnNo.addEventListener('mouseenter', function(e) {
+            moverBotonNo(e);
+        });
+
+        btnNo.addEventListener('click', function(e) {
+            e.preventDefault();
+            moverBotonNo(e);
+        });
+
+        // Prevenir zoom en iPhone al hacer doble tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
